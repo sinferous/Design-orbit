@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useChristmas } from '@/components/ui/Christmas';
 
 const GONE_KEY = 'design_orbit_snowman_gone_at';
 const RESPAWN_MS = 30_000;
@@ -45,6 +46,7 @@ export function Snowman({ className }: { className?: string }) {
   const respawnTimer = useRef<number | null>(null);
   const buildTimer = useRef<number | null>(null);
   const [waving, setWaving] = useState(false);
+  const christmas = useChristmas();
 
   // Hover starts a wave that always finishes, so the arm never snaps back
   const wave = () => {
@@ -108,8 +110,8 @@ export function Snowman({ className }: { className?: string }) {
     const palette = [
       ...Array(9).fill('#eef3f5'),
       ...Array(3).fill('#cfd8dc'),
-      '#55cb98',
-      '#55cb98',
+      christmas ? '#d63a35' : '#55cb98',
+      christmas ? '#d63a35' : '#55cb98',
       '#f08a3c',
       '#1c1c1a',
       '#1c1c1a',
@@ -207,7 +209,7 @@ export function Snowman({ className }: { className?: string }) {
             state === 'popping' && 'snowman-pop'
           )}
         >
-          <SnowmanArt />
+          <SnowmanArt christmas={christmas} />
         </button>
       )}
     </div>
@@ -216,7 +218,11 @@ export function Snowman({ className }: { className?: string }) {
 
 export default Snowman;
 
-function SnowmanArt() {
+/** In the Christmas season he wears a Santa hat and a red scarf instead of the green beanie and scarf. */
+function SnowmanArt({ christmas }: { christmas: boolean }) {
+  const scarf = christmas ? '#d63a35' : '#55cb98';
+  const scarfStripe = christmas ? '#f4f1ea' : '#3fae7f';
+  const scarfTail = christmas ? '#c9322e' : '#4cbf8e';
   return (
     <svg viewBox="0 0 64 76" className="w-full h-full overflow-visible" aria-hidden="true">
       <defs>
@@ -228,6 +234,9 @@ function SnowmanArt() {
         <linearGradient id="sm-hat" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#6fdcac" />
           <stop offset="100%" stopColor="#47b886" />
+        </linearGradient>        <linearGradient id="sm-santa" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ea4d45" />
+          <stop offset="100%" stopColor="#c2302b" />
         </linearGradient>
       </defs>
 
@@ -269,20 +278,29 @@ function SnowmanArt() {
 
         {/* scarf */}
         <g className="sm-scarf">
-          <path d="M20 41.5 Q32 46.5 44 41.5 Q44.8 44 44 45.5 Q32 50.5 20 45.5 Q19.2 44 20 41.5 Z" fill="#55cb98" />
-          <path d="M23 43.2 L23 47 M27 44.2 L27 48" stroke="#3fae7f" strokeWidth="1" opacity="0.7" />
+          <path d="M20 41.5 Q32 46.5 44 41.5 Q44.8 44 44 45.5 Q32 50.5 20 45.5 Q19.2 44 20 41.5 Z" fill={scarf} />
+          <path d="M23 43.2 L23 47 M27 44.2 L27 48" stroke={scarfStripe} strokeWidth="1" opacity="0.7" />
           <g className="sm-scarf-tail">
-            <path d="M37 45.5 Q39.5 51 38 56 L42.5 55 Q43.5 50 41 44.5 Z" fill="#4cbf8e" />
-            <path d="M38.2 55.8 L38 57.6 M40.3 55.4 L40.4 57.2 M42.3 55 L42.7 56.8" stroke="#3fae7f" strokeWidth="0.9" strokeLinecap="round" />
+            <path d="M37 45.5 Q39.5 51 38 56 L42.5 55 Q43.5 50 41 44.5 Z" fill={scarfTail} />
+            <path d="M38.2 55.8 L38 57.6 M40.3 55.4 L40.4 57.2 M42.3 55 L42.7 56.8" stroke={scarfStripe} strokeWidth="0.9" strokeLinecap="round" />
           </g>
         </g>
 
-        {/* beanie */}
-        <g className="sm-hat">
-          <path d="M19.6 25.5 Q19 13 32 12.5 Q45 13 44.4 25.5 Z" fill="url(#sm-hat)" />
-          <rect x="18.4" y="22.6" width="27.2" height="5" rx="2.5" fill="#3fae7f" />
-          <circle className="sm-pom" cx="32" cy="11" r="3.4" fill="#f4f8f9" />
-        </g>
+        {christmas ? (
+          /* Santa hat: the tip flops over to the right */
+          <g className="sm-hat">
+            <path d="M19.6 25.5 Q20 13.5 31 12.2 Q42 11.2 48.4 18.6 Q51.4 22.4 50.6 28.4 L48 28 Q47.4 22.6 43.6 20.6 Q44.6 23 44.4 25.5 Z" fill="url(#sm-santa)" />
+            <rect x="18.4" y="22.6" width="27.2" height="5" rx="2.5" fill="#f4f8f9" />
+            <circle className="sm-pom" cx="50" cy="29.6" r="3.2" fill="#f4f8f9" />
+          </g>
+        ) : (
+          /* beanie */
+          <g className="sm-hat">
+            <path d="M19.6 25.5 Q19 13 32 12.5 Q45 13 44.4 25.5 Z" fill="url(#sm-hat)" />
+            <rect x="18.4" y="22.6" width="27.2" height="5" rx="2.5" fill="#3fae7f" />
+            <circle className="sm-pom" cx="32" cy="11" r="3.4" fill="#f4f8f9" />
+          </g>
+        )}
         </g>
       </g>
     </svg>

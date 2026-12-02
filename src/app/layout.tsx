@@ -5,6 +5,8 @@ import { CreativeBackground } from '@/components/ui/CreativeBackground';
 import { ToastProvider } from '@/components/ui/ToastContext';
 import { FloatingPipTimer } from '@/components/timer/FloatingPipTimer';
 import { SessionSync } from '@/components/auth/SessionSync';
+import { ChristmasMode } from '@/components/ui/Christmas';
+import { SantaSleigh } from '@/components/ui/SantaSleigh';
 
 const uiFont = Instrument_Sans({
   subsets: ['latin'],
@@ -44,6 +46,8 @@ export default function RootLayout({
           </div>
           <SessionSync />
           <FloatingPipTimer />
+          <ChristmasMode />
+          <SantaSleigh />
         </ToastProvider>
       </body>
     </html>

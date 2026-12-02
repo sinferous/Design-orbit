@@ -410,6 +410,159 @@ body {
   80% { opacity: 0.95; transform: scale(1); }
 }
 
+/* ==========================================================================
+   Christmas (html.xmas is set by <ChristmasMode /> from 1 Dec to 1 Jan)
+   ========================================================================== */
+
+/* Holly-red primary action; the brand green stays for status and charts */
+html.xmas .webtree-gradient-btn { background: #c9352f; color: #ffffff !important; }
+html.xmas .webtree-gradient-btn:hover { background: #d9473f; }
+html.xmas .webtree-gradient-btn:disabled { background: #2a2a28; color: #8b8b86 !important; }
+html.xmas ::selection { background: rgba(217, 65, 59, 0.34); }
+
+/* Frosted cards: a cold sheen on the top-left and bottom-right corners and a fine frost grain */
+html.xmas .bento-card {
+  --card-base: #141413;
+  background:
+    radial-gradient(110% 70% at 0% 0%, rgba(214, 232, 245, 0.075), transparent 42%),
+    radial-gradient(90% 60% at 100% 100%, rgba(214, 232, 245, 0.045), transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--card-base);
+  border-color: rgba(220, 235, 248, 0.1);
+  box-shadow: inset 0 1px 0 rgba(235, 245, 255, 0.06), inset 0 0 28px rgba(200, 225, 245, 0.03);
+}
+html.xmas .bento-card-hover:hover {
+  --card-base: #171716;
+  border-color: rgba(220, 235, 248, 0.18);
+}
+
+/* Fairy lights twinkle out of step */
+.xmas-bulb { animation: xmas-twinkle 3.4s ease-in-out infinite; }
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 1; }
+  60% { opacity: 0.35; }
+  75% { opacity: 1; }
+}
+
+/* Santa's sleigh (SantaSleigh.tsx sets the phase class: in, touch, park, prep, out, across) */
+.sleigh svg g { transform-box: fill-box; }
+.sleigh-in .sleigh-bob,
+.sleigh-out .sleigh-bob,
+.sleigh-across .sleigh-bob { animation: sleigh-bob 1.5s ease-in-out infinite alternate; }
+@keyframes sleigh-bob {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(4px); }
+}
+
+/* Reindeer legs: thigh turns at the hip, shin at the knee (both pivot on their own 0,0).
+   In the air: front legs tucked up, back legs kicked out. Landed: they stand. */
+.sleigh .rd-leg, .sleigh .rd-shin { transform-box: view-box; transform-origin: 0 0; transition: transform 260ms ease-out; }
+.sleigh-in .rd-leg-f, .sleigh-out .rd-leg-f, .sleigh-across .rd-leg-f { animation: rd-hip-f 0.44s ease-in-out infinite alternate; }
+.sleigh-in .rd-leg-f .rd-shin, .sleigh-out .rd-leg-f .rd-shin, .sleigh-across .rd-leg-f .rd-shin { animation: rd-knee-f 0.44s ease-in-out infinite alternate; }
+.sleigh-in .rd-leg-b, .sleigh-out .rd-leg-b, .sleigh-across .rd-leg-b { animation: rd-hip-b 0.44s ease-in-out infinite alternate; }
+.sleigh-in .rd-leg-b .rd-shin, .sleigh-out .rd-leg-b .rd-shin, .sleigh-across .rd-leg-b .rd-shin { animation: rd-knee-b 0.44s ease-in-out infinite alternate; }
+.sleigh .rd-leg-far, .sleigh .rd-leg-far .rd-shin { animation-delay: -0.16s !important; }
+.sleigh .rd-lead .rd-leg, .sleigh .rd-lead .rd-shin { animation-delay: -0.22s; }
+@keyframes rd-hip-f { from { transform: rotate(-62deg); } to { transform: rotate(-28deg); } }
+@keyframes rd-knee-f { from { transform: rotate(105deg); } to { transform: rotate(48deg); } }
+@keyframes rd-hip-b { from { transform: rotate(28deg); } to { transform: rotate(62deg); } }
+@keyframes rd-knee-b { from { transform: rotate(-8deg); } to { transform: rotate(22deg); } }
+.sleigh-touch .rd-shin { transform: rotate(-10deg); }
+.sleigh-touch .rd-leg-b .rd-shin { transform: rotate(10deg); }.rd-head { transform-origin: 30% 90%; }
+.sleigh-park .rd-head { animation: rd-nod 1.4s ease-in-out infinite; }
+.sleigh-park .rd-lead .rd-head { animation-delay: -0.6s; }
+@keyframes rd-nod {
+  0%, 100% { transform: rotate(0); }
+  40% { transform: rotate(7deg); }
+  60% { transform: rotate(-3deg); }
+}
+.rd-nose-glow { transform-box: fill-box; transform-origin: 50% 50%; animation: rd-nose 1.1s ease-in-out infinite alternate; }
+@keyframes rd-nose { from { opacity: 0.35; transform: scale(0.75); } to { opacity: 1; transform: scale(1.2); } }
+
+/* Touchdown squash, a puff of snow and a shadow on the ground */
+.sleigh-all { transform-origin: 50% 100%; transition: transform 300ms cubic-bezier(0.3, 0.7, 0.4, 1); }
+.sleigh-touch .sleigh-all { animation: sleigh-squash 450ms cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+@keyframes sleigh-squash {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.04, 0.9); }
+  70% { transform: scale(0.99, 1.03); }
+  100% { transform: scale(1, 1); }
+}
+.sleigh-prep .sleigh-all { transform: scale(1.03, 0.93); }
+.sleigh-shadow { opacity: 0; transition: opacity 400ms ease; }
+.sleigh-touch .sleigh-shadow, .sleigh-park .sleigh-shadow, .sleigh-prep .sleigh-shadow { opacity: 0.32; }
+.sleigh-puff { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.sleigh-touch .sleigh-puff, .sleigh-out .sleigh-puff { animation: sleigh-puff 700ms ease-out both; }
+@keyframes sleigh-puff {
+  0% { opacity: 0.95; transform: translateY(0) scale(0.4); }
+  100% { opacity: 0; transform: translateY(-10px) scale(1.9); }
+}
+
+/* Parked: Santa waves and says hello */
+.santa-arm { transform-origin: 0% 0%; transition: transform 300ms ease; }
+.sleigh-park .santa-arm { animation: santa-wave 2.8s ease-in-out both; }
+@keyframes santa-wave {
+  0% { transform: rotate(0); }
+  14% { transform: rotate(-88deg); }
+  28% { transform: rotate(-106deg); }
+  42% { transform: rotate(-84deg); }
+  56% { transform: rotate(-106deg); }
+  70% { transform: rotate(-84deg); }
+  86% { transform: rotate(-96deg); }
+  100% { transform: rotate(0); }
+}
+.santa-pom { transform-box: fill-box; transform-origin: 80% 0%; }
+.sleigh-in .santa-pom, .sleigh-out .santa-pom { animation: santa-pom 0.5s ease-in-out infinite alternate; }
+@keyframes santa-pom { from { transform: rotate(-12deg); } to { transform: rotate(10deg); } }
+
+.sleigh-bubble {
+  position: absolute;
+  left: 86px;
+  top: -30px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #fbfaf7;
+  color: #b42a24;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.6) translateY(6px);
+  transform-origin: 20% 100%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.sleigh-bubble::after {
+  content: '';
+  position: absolute;
+  left: 18px;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: #fbfaf7;
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+.sleigh-park .sleigh-bubble { animation: sleigh-bubble 2.8s cubic-bezier(0.34, 1.4, 0.64, 1) both; }
+@keyframes sleigh-bubble {
+  0% { opacity: 0; transform: scale(0.6) translateY(6px); }
+  12%, 84% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.8) translateY(-4px); }
+}
+/* Team tree: ornaments pop on, the star glows once the tree is full */
+.orn-pop { transform-box: fill-box; transform-origin: 50% 50%; animation: orn-pop 420ms cubic-bezier(0.34, 1.5, 0.64, 1) both; }
+@keyframes orn-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.tree-star-lit { animation: tree-star 2.4s ease-in-out infinite; }
+@keyframes tree-star {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(245, 196, 81, 0.6)); }
+  50% { filter: drop-shadow(0 0 4px rgba(245, 196, 81, 0.95)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb, .orn-pop, .tree-star-lit { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .snowcap-sparkle { animation: none; opacity: 0.6; }
   .snowman svg *,

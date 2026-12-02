@@ -616,6 +616,8 @@ export default function MyWorkPage() {
           {/* Snowman stands on the divider, right after the Pending tab */}
           <span className="relative hidden md:block w-16 self-stretch ml-2 shrink-0">
             <Snowman className="absolute left-0 bottom-[-15px]" />
+            {/* Santa's sleigh lands here, on the divider, to the right of the snowman */}
+            <span data-sleigh-landing aria-hidden="true" className="absolute left-[calc(100%+40px)] bottom-[-12px] w-px h-px pointer-events-none" />
           </span>
           </div>
 

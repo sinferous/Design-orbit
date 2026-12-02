@@ -8,6 +8,7 @@ import { WeeklyUserSummary } from '@/lib/services/reports';
 import { calculateWorkEntrySeconds } from '@/lib/services/work-entry';
 import { workweekFor } from '@/lib/workweek';
 import { SnowCap } from '@/components/ui/SnowCap';
+import { ChristmasCountdown } from '@/components/ui/Christmas';
 
 /** How long one message stays before a new one is picked: random between these. */
 const MIN_HOLD_MS = 2 * 60 * 60 * 1000;
@@ -451,7 +452,7 @@ export function GreetingTile({
           <p className="text-xs text-slate-500">
             {eyebrow && <span className="text-slate-300 font-medium">{eyebrow} · </span>}
             {now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-            {festiveNote}
+            {festiveNote ?? <ChristmasCountdown />}
           </p>
           {/* Greeting and message read as one headline */}
           <h1 className="font-display text-2xl sm:text-[30px] leading-[1.25] font-medium text-balance">

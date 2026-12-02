@@ -1,6 +1,7 @@
 'use client';
 
 import { Diya, FESTIVE } from '@/components/ui/Diwali';
+import { ChristmasCountdown, ChristmasTree, DELIVERABLES_PER_ORNAMENT, TREE_CAPACITY, useChristmas } from '@/components/ui/Christmas';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -539,6 +540,9 @@ export default function DashboardPage() {
     return list;
   }, [todayEntries, myTodayEntries, feedFilter, searchQuery]);
 
+  const christmas = useChristmas();
+  const teamWeekTotal = useMemo(() => weeklyData.reduce((sum, s) => sum + (s.totalCreated || 0), 0), [weeklyData]);
+
   const formattedCurrentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'short',
     month: 'short',
@@ -561,7 +565,7 @@ export default function DashboardPage() {
           myTodayEntries={myTodayEntries}
           myWeek={weeklyData.find(w => w.profile?.id === currentProfileId)}
           titleAccessory={<Diya size={26} className="-mt-1" />}
-          festiveNote={FESTIVE && <span className="text-[#f2a93b]"> · Happy Diwali</span>}
+          festiveNote={FESTIVE ? <span className="text-[#f2a93b]"> · Happy Diwali</span> : <ChristmasCountdown />}
         />
 
         {/* Hero Bento Grid: Individual Velocity Spline + To-Do List Widget */}
@@ -719,7 +723,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Secondary KPI Matrix (Personal to this Designer) */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+        <div className={`grid grid-cols-1 gap-4 sm:gap-5 ${christmas ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
           {/* Tile 1: Today's Created */}
           <div className="bento-card p-4 sm:p-5 flex items-center justify-between">
             <div className="space-y-1">
@@ -769,6 +773,25 @@ export default function DashboardPage() {
               </p>
             </div>
           </Link>
+
+          {/* Christmas: the team tree gets one ornament per deliverable logged this week */}
+          {christmas && (
+            <div className="bento-card p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div className="space-y-1 min-w-0">
+                <span className="text-xs font-medium text-slate-400">Team tree</span>
+                <div className="flex items-baseline space-x-2">
+                  <span className="text-2xl sm:text-3xl font-medium text-white font-display tabular-nums">{teamWeekTotal}</span>
+                  <span className="text-xs text-slate-400 font-normal">team {teamWeekTotal === 1 ? 'deliverable' : 'deliverables'}</span>
+                </div>
+                <p className="text-xs text-slate-500">
+                  {teamWeekTotal >= TREE_CAPACITY
+                    ? 'Tree full. The star is lit.'
+                    : `1 ornament per ${DELIVERABLES_PER_ORNAMENT} · star at ${TREE_CAPACITY}`}
+                </p>
+              </div>
+              <ChristmasTree count={teamWeekTotal} className="w-16 h-[74px] shrink-0" />
+            </div>
+          )}
         </div>
 
         {/* Pending Client Approvals Urgent Banner (If Any) */}

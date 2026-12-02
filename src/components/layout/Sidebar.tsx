@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { BrandMark } from '@/components/ui/BrandMark';
 import { TeamStatus } from '@/components/layout/TeamStatus';
 import { Diya, Toran } from '@/components/ui/Diwali';
+import { FairyLights } from '@/components/ui/Christmas';
 import { getLoggedInUser, logoutUser, isAdminUser } from '@/lib/services/work-entry';
 
 interface SidebarProps {
@@ -291,6 +292,7 @@ export function Sidebar({ onCloseMobile }: SidebarProps) {
       {/* Top Section */}
       <div className="flex flex-col flex-1 overflow-y-auto px-4 py-5 space-y-6">
         <Toran className="-mx-4 -mt-5 !w-[calc(100%+2rem)] !mb-0" />
+        <FairyLights className="-mx-4 -mt-5 !w-[calc(100%+2rem)] !mb-0 shrink-0" />
 
         {/* Brand Header */}
         <div className="flex items-center justify-between px-2 pt-1 pb-1">
